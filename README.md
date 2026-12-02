@@ -195,7 +195,7 @@ Software releases are archived on Zenodo under the concept DOI [10.5281/zenodo.2
 ### Recommended citations
 
 1. `bifrost` methods / package paper\
-   Berv JS, Fox N, Thorstensen MJ, Lloyd-Laney H, Troyer EM, Rivero-Vega RA, Smith SA, Friedman M, Fouhey DF, Weeks BC (2026). *bifrost: An R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics*. *Methods in Ecology and Evolution*. [10.1111/2041-210x.70442](https://doi.org/10.1111/2041-210x.70442). [bioRxiv preprint](https://doi.org/10.64898/2026.04.12.718036).
+   Berv JS, Fox N, Thorstensen MJ, Lloyd-Laney H, Troyer EM, Rivero-Vega RA, Smith SA, Friedman M, Fouhey DF, Weeks BC (2026). *bifrost: An R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics*. *Methods in Ecology and Evolution*. [10.1111/2041-210x.70442](https://doi.org/10.1111/2041-210x.70442).
 
 2. `bifrost` application paper\
    Berv JS, Probst CM, Claramunt S, Shipley JR, Friedman M, Smith SA, Fouhey DF, Weeks BC (2026). *Rates of passerine body plan evolution in time and space*. *Nature Ecology & Evolution*, 10, 1559–1573. [https://doi.org/10.1038/s41559-026-03110-5](https://doi.org/10.1038/s41559-026-03110-5)
