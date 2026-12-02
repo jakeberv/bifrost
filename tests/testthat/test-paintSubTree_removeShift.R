@@ -121,3 +121,12 @@ test_that("paintSubTree_removeShift validates tree and node inputs", {
     "`shift_node` must identify a node in `tree`"
   )
 })
+
+test_that("missing parent lookup restores the stem to the default ancestral state", {
+  fixture <- make_remove_shift_tree()
+  local_rebind("getParent", function(tree, node) NA_integer_, asNamespace("phytools"))
+  restored <- paintSubTree_removeShift(fixture$shifted, fixture$shift_node, stem = TRUE)
+  stem_edge <- which(restored$edge[, 2] == fixture$shift_node)
+  expect_identical(names(restored$maps[[stem_edge]]), c("1", "1"))
+  expect_equal(sum(restored$maps[[stem_edge]]), restored$edge.length[stem_edge])
+})

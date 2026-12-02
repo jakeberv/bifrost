@@ -180,3 +180,21 @@ test_that("historical grid selection respects tolerances and rejects unusable sc
   expect_error(grid_start("RidgeArch", NULL, function(...) NA_real_),
                "No usable.*starting values")
 })
+
+test_that("historical BM bounds receive the single regime and explicit root controls", {
+  backend <- bifrost:::.bifrost_mvgls_start_backend()
+  set_bounds <- backend$.setBounds
+  backend$.setBounds <- function(..., corrModel, k) {
+    expect_identical(k, 1L)
+    expect_identical(corrModel$precalc,
+                     list(randomRoot = FALSE, root = "fixed", root_std = 0L))
+    set_bounds(..., corrModel = corrModel, k = k)
+  }
+  local_rebind(".bifrost_mvgls_start_backend", function() backend, asNamespace("bifrost"))
+  case <- historical_start_cases()$bm_hl
+  args <- historical_case_args(case)
+  args$root <- "fixed"
+  args$randomRoot <- FALSE
+  fit <- do.call(bifrost:::.bifrost_mvgls, args)
+  expect_equal(as.numeric(fit$start_values), case$start, tolerance = 1e-12)
+})

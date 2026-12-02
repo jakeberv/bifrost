@@ -324,3 +324,13 @@ test_that("print.bifrost_search does not print Penalty/Target when absent", {
   testthat::expect_false(grepl("Penalty:", txt, fixed = TRUE))
   testthat::expect_false(grepl("Target:", txt, fixed = TRUE))
 })
+
+test_that("search summaries label serial and parallel uncertainty weights", {
+  for (mode in c("Serial", "Parallel", "Off")) {
+    result <- structure(list(user_input = list(
+      uncertaintyweights = mode == "Serial",
+      uncertaintyweights_par = mode == "Parallel"
+    )), class = "bifrost_search")
+    expect_output(print(result), paste0("Weights.*", mode))
+  }
+})

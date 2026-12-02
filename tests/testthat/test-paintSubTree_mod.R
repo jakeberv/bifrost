@@ -287,3 +287,11 @@ test_that("paintSubTree_mod works with numeric states", {
   ))
   expect_true(all_numeric_1)
 })
+
+test_that("selective tip painting preserves a nonmatching terminal regime", {
+  sim <- make_simmap_tree(n_tip = 4, baseline = "existing")
+  painted <- paintSubTree_mod(sim, node = 1L, state = "derived", anc.state = "ancestral",
+                              stem = TRUE, overwrite = FALSE)
+  expect_identical(painted$maps, sim$maps)
+  expect_equal(unname(painted$mapped.edge), unname(sim$mapped.edge))
+})

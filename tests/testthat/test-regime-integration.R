@@ -461,6 +461,11 @@ test_that("regime covariance inputs validate trees, traits, and scalar settings"
     fit_regime_covariances(tree = tree, trait_data = dat[-1, , drop = FALSE]),
     "missing rows"
   )
+  larger_tree <- .regime_integration_success_tree()
+  testthat::expect_error(
+    fit_regime_covariances(tree = larger_tree, trait_data = dat),
+    "missing rows for tree tips: f, g, h, i, j, \\.\\.\\.$"
+  )
   testthat::expect_error(
     fit_regime_covariances(tree = tree, trait_data = dat, min_tips = 0),
     "min_tips"
@@ -952,6 +957,13 @@ test_that("regime integration summary helpers reject malformed inputs", {
     "summary-data regime IDs.*duplicated identifier.*r1"
   )
 
+  manuscript_summary$State <- NULL
+  rownames(manuscript_summary) <- rev(relationship_summary$regime)
+  testthat::expect_identical(
+    .regime_standardize_summary_data(manuscript_summary)$regime,
+    rownames(manuscript_summary)
+  )
+
   invalid_rate <- relationship_summary
   invalid_rate$rate[[1L]] <- 0
   testthat::expect_error(
@@ -1147,15 +1159,15 @@ test_that("regime integration summaries cover matrix-list and legacy status shap
 
   legacy <- structure(
     list(
-      covariances = list(one = diag(2)),
+      covariances = list(one = diag(2), missing = NULL),
       status = data.frame(regime = character()),
       rates = NULL
     ),
     class = c("regime_covariances", "list")
   )
   legacy_summary <- summarize_regime_covariances(legacy)
-  testthat::expect_equal(legacy_summary$status, "ok")
-  testthat::expect_true(is.na(legacy_summary$message))
+  testthat::expect_equal(legacy_summary$status, c("ok", "failed"))
+  testthat::expect_true(all(is.na(legacy_summary$message)))
 
   testthat::expect_error(
     summarize_regime_covariances(list(one = matrix(1:6, nrow = 2))),
@@ -1455,6 +1467,9 @@ test_that("regime_correlation_pca validates inputs and supports plotting modes",
   testthat::expect_s3_class(plot(pca), "regime_correlation_pca")
   testthat::expect_s3_class(plot(pca, type = "scores"), "regime_correlation_pca")
   testthat::expect_s3_class(plot(pca, type = "variance", components = 1:2), "regime_correlation_pca")
+  for (panel in c("scores", "variance")) {
+    testthat::expect_identical(plot(pca, type = panel, main = "Custom title"), pca)
+  }
   testthat::expect_s3_class(
     plot(pca, type = "loadings", components = 1:2, cluster = "global", heatmap_engine = "base"),
     "regime_correlation_pca"

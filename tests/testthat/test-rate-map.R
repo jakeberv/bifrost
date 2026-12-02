@@ -318,6 +318,19 @@ test_that("rateMap supports all default extraction shapes", {
   testthat::expect_true(all(abs(omitted_tree$intervals$value - 0.4) < 1e-12))
 })
 
+test_that("rateMap applies the caller's parameter extractor to each fit", {
+  .rate_map_skip_if_missing_deps()
+  tree <- .rate_map_two_tip()
+  fits <- lapply(c(2, 6), function(rate) {
+    list(variables = list(tree = tree), fitted_rate = c("0" = rate))
+  })
+  out <- rateMap(
+    fits, log = FALSE, progress = FALSE,
+    control = rateMapControl(param_fun = function(fit) fit$fitted_rate)
+  )
+  testthat::expect_equal(out$intervals$value, c(4, 4))
+})
+
 test_that("rateMap accepts a single fitted object and plot() draws rateMap objects", {
   .rate_map_skip_if_missing_deps()
   fx <- .rate_map_fixture()
@@ -943,6 +956,12 @@ test_that("rateMapView can color by discrete rate categories", {
   old_continuous <- rateMapView(old_base, color_mode = "continuous")
   testthat::expect_equal(old_continuous$ncolors, 256L)
   testthat::expect_length(old_continuous$cols, 256)
+  testthat::expect_false(.rateMap_has_special_categories(continuous_three))
+  old_continuous$plot_value <- NULL
+  old_continuous$color_mode <- NULL
+  printed <- utils::capture.output(print(old_continuous))
+  testthat::expect_true("- plotted value: value" %in% printed)
+  testthat::expect_true("- color mode: continuous" %in% printed)
   category_again <- rateMapView(continuous_three, color_mode = "category")
   testthat::expect_equal(category_again$ncolors, 3L)
 
@@ -1165,6 +1184,29 @@ test_that("rateMap computes optional uncertainty summaries", {
   testthat::expect_true(all(abs(weighted$intervals$mean - 2.5) < 1e-12))
   testthat::expect_true(all(abs(weighted$intervals$value - 3) < 1e-12))
   testthat::expect_true(all(abs(weighted$intervals$median - 3) < 1e-12))
+})
+
+test_that("rateMapView labels the selected summary and its scale", {
+  .rate_map_skip_if_missing_deps()
+  fits <- list(.rate_map_state_fit(c(2, 3)), .rate_map_state_fit(c(4, 8)))
+  for (log_scale in c(FALSE, TRUE)) {
+    out <- rateMap(fits, uncertainty = TRUE, log = log_scale, progress = FALSE)
+    rate_label <- if (log_scale) "log fitted rate" else "fitted rate"
+    titles <- c(
+      mean = paste("Mean", rate_label),
+      median = paste("Median", rate_label),
+      ci_width = if (log_scale) "95% quantile width (log rate)" else "95% quantile width",
+      cv = "Coefficient of variation",
+      q025 = "q025"
+    )
+    for (column in names(titles)) {
+      view <- rateMapView(out, value = column)
+      testthat::expect_equal(view$title, titles[[column]])
+      testthat::expect_equal(view$intervals$value, out$intervals[[column]])
+    }
+  }
+  custom <- rateMapView(out, value = "median", legend_title = "Median of fitted log rates")
+  testthat::expect_equal(custom$title, "Median of fitted log rates")
 })
 
 test_that("rateMap handles valid log transforms and multi-segment branch maps", {
@@ -2038,6 +2080,12 @@ test_that("plot.rateMap covers phylogram, fan, legend, outline, and S3 paths", {
   )
   testthat::expect_equal(continuous_out$ncolors, 256L)
   testthat::expect_length(continuous_out$cols, 256)
+  leftward <- plot(
+    continuous_out, direction = "leftwards", xlim = c(1, 0),
+    legend = 0.2, hold = FALSE
+  )
+  testthat::expect_equal(leftward$cols, continuous_out$cols)
+  testthat::expect_lt(diff(graphics::par("usr")[1:2]), 0)
   highest_density_recolored <- .rateMap_recolor(out, "highest_density_interval_width")
   testthat::expect_equal(
     highest_density_recolored$title,
