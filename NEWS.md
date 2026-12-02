@@ -1,3 +1,9 @@
+# bifrost (development version)
+
+* Updated the recommended package citation to the paper published in
+  *Methods in Ecology and Evolution* on December 1, 2026
+  ([10.1111/2041-210x.70442](https://doi.org/10.1111/2041-210x.70442)).
+
 # bifrost 0.2.3
 
 * Use `parallelly::supportsMulticore()` in place of the deprecated re-export
