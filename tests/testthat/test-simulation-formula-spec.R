@@ -118,7 +118,9 @@ test_that("simulation formula helpers validate and normalize direct inputs", {
   )
 
   dat$flag <- c(TRUE, FALSE, TRUE, FALSE)
-  schema <- bifrost:::predictorSchemaForData(dat, c("mass", "grp", "flag"))
+  dat$stage <- ordered(c("late", "early", "early", "late"), levels = c("early", "late"))
+  schema <- bifrost:::predictorSchemaForData(dat, c("mass", "grp", "flag", "stage"))
+  testthat::expect_identical(schema$stage, list(type = "ordered", levels = c("early", "late")))
   testthat::expect_identical(schema$mass$type, "numeric")
   testthat::expect_identical(schema$grp$type, "factor")
   testthat::expect_identical(schema$flag$type, "logical")
@@ -231,6 +233,12 @@ test_that("normalizeSimulationFormulaSpec covers legacy, named, and validation b
   )
   testthat::expect_identical(spec_trait_data$formula_mode, "legacy_indexed")
   testthat::expect_identical(spec_trait_data$predictor_column_names, c("mass", "grp"))
+
+  matrix_spec <- bifrost:::normalizeSimulationFormulaSpec(
+    cbind(y1, y2) ~ mass, as.matrix(dat[, c("y1", "y2", "mass")])
+  )
+  testthat::expect_identical(matrix_spec$predictor_schema,
+                             list(mass = list(type = "numeric", levels = NULL)))
 
   spec_named_single <- bifrost:::normalizeSimulationFormulaSpec(
     formula = y1 ~ mass,

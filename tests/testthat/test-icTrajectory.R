@@ -502,6 +502,14 @@ testthat::test_that("icTrajectory axis and label helpers apply documented fallba
   testthat::expect_equal(.icTrajectory_y_label(NULL, NA_character_), "IC score")
   testthat::expect_equal(.icTrajectory_y_label("Custom label", "GIC"), "Custom label")
   testthat::expect_equal(.icTrajectory_axis_limits(c(0, 0)), c(-1, 1))
+  testthat::expect_equal(.icTrajectory_axis_limits(c(-100, -100)), c(-106, -94))
+
+  # Both deltas are finite, but their difference exceeds double precision range.
+  extreme_deltas <- c(-1e308, 1e308)
+  extreme_limits <- .icTrajectory_delta_limits(extreme_deltas, NULL)
+  testthat::expect_true(all(is.finite(extreme_limits)))
+  testthat::expect_lt(extreme_limits[1L], extreme_deltas[1L])
+  testthat::expect_gt(extreme_limits[2L], extreme_deltas[2L])
 })
 
 testthat::test_that("icTrajectory legend helpers validate grouped controls", {

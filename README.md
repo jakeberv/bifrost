@@ -6,9 +6,8 @@
 [![CRAN status](https://www.r-pkg.org/badges/version/bifrost)](https://CRAN.R-project.org/package=bifrost)
 [![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/bifrost)](https://cran.r-project.org/package=bifrost)
 [![Zenodo concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23268805.svg)](https://doi.org/10.5281/zenodo.23268805)
-[![Package paper: Methods in Ecology and Evolution (in press)](https://img.shields.io/badge/package%20paper-MEE%20(in%20press)-005a70.svg)](#citation)
+[![Package paper: Methods in Ecology and Evolution](https://img.shields.io/badge/package%20paper-MEE-005a70.svg)](https://doi.org/10.1111/2041-210x.70442)
 [![Paper: Nature Ecology & Evolution](https://img.shields.io/badge/paper-Nature%20Ecology%20%26%20Evolution-000000.svg)](https://www.nature.com/articles/s41559-026-03110-5.epdf?sharing_token=PNALt0fkwK7zWng8AcHUw9RgN0jAjWel9jnR3ZoTv0MY7RbzUNNAnMQsco3ST9ehysSF4OiMNSc7ku-ywR1G5HC7BVOhY0inuNGDXiP16Z26oaZtwiblA-f61S2M-2llNRsRbegpuTeyhziEWzMipUgtyZKBEe3dsZlBVa67S4c%3D)
-[![bioRxiv preprint](https://img.shields.io/endpoint?url=https%3A%2F%2Fjakeberv.github.io%2Fbiorxiv-badge%2Fbadges%2F10.64898__2026.04.12.718036.json)](https://doi.org/10.64898/2026.04.12.718036)
 [![License: GPL (>= 2)](https://img.shields.io/badge/license-GPL%20(%E2%89%A5%202)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 [![Lifecycle: maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 <!-- badges: end -->
@@ -25,7 +24,7 @@
   </strong>
 </span>
 
-`bifrost` performs branch-level inference of multi-regime, multivariate trait evolution on a phylogeny using [penalized-likelihood multivariate GLS fits](https://doi.org/10.1093/sysbio/syy045). The current version searches for evolutionary model shifts under a multi-rate Brownian Motion (BMM) model with proportional regime VCV scaling, operates directly in trait space (for example, without PCA), and is designed for high-dimensional datasets (`p > n`) and large trees (`> 1000` tips).
+`bifrost` is an R package for detecting branches where the rate of multivariate trait evolution shifts. It uses [penalized-likelihood multivariate GLS fits](https://doi.org/10.1093/sysbio/syy045) to search for evolutionary model shifts under a multi-rate Brownian Motion (BMM) model with proportional regime VCV scaling, operates directly in trait space (for example, without PCA), and is designed for high-dimensional datasets (`p > n`) and large trees (`> 1000` tips). [Berv et al. (2026)](https://doi.org/10.1111/2041-210x.70442) describe the method in *Methods in Ecology and Evolution*.
 
 The method works with fossil tip-dated trees and with a wide range of multivariate comparative data, including GPA-aligned morphometric coordinates, linear dimensions, and related trait matrices. A future major release will add support for the [multivariate scalar Ornstein-Uhlenbeck process](https://doi.org/10.1093/sysbio/syy005).
 
@@ -196,7 +195,7 @@ Software releases are archived on Zenodo under the concept DOI [10.5281/zenodo.2
 ### Recommended citations
 
 1. `bifrost` methods / package paper\
-   Berv JS, Fox N, Thorstensen MJ, Lloyd-Laney H, Troyer EM, Rivero-Vega RA, Smith SA, Friedman M, Fouhey DF, Weeks BC (2026). *bifrost: an R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics*. *Methods in Ecology and Evolution*. In press. [Preprint on bioRxiv](https://doi.org/10.64898/2026.04.12.718036).
+   Berv JS, Fox N, Thorstensen MJ, Lloyd-Laney H, Troyer EM, Rivero-Vega RA, Smith SA, Friedman M, Fouhey DF, Weeks BC (2026). *bifrost: An R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics*. *Methods in Ecology and Evolution*. [10.1111/2041-210x.70442](https://doi.org/10.1111/2041-210x.70442).
 
 2. `bifrost` application paper\
    Berv JS, Probst CM, Claramunt S, Shipley JR, Friedman M, Smith SA, Fouhey DF, Weeks BC (2026). *Rates of passerine body plan evolution in time and space*. *Nature Ecology & Evolution*, 10, 1559–1573. [https://doi.org/10.1038/s41559-026-03110-5](https://doi.org/10.1038/s41559-026-03110-5)

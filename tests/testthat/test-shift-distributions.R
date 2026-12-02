@@ -219,6 +219,13 @@ test_that("shift_node_marks prepares and draws generic shift annotations", {
     percentage_change = c(100, 400, 900),
     stringsAsFactors = FALSE
   )
+  log_marks <- shift_node_marks(
+    ordering_transitions, marker_transform = "log1p",
+    marker_base_cex = 1, marker_scale_factor = 0.5
+  )$marks
+  testthat::expect_equal(
+    log_marks$node_cex, 1 + 0.5 * log1p(abs(log_marks$percentage_change))
+  )
   child_order <- shift_node_marks(ordering_transitions)
   node_order <- shift_node_marks(
     ordering_transitions,

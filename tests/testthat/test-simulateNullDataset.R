@@ -335,3 +335,12 @@ test_that("simulateNullDataset errors when covariance generation never succeeds"
     "positive-definite covariance matrix"
   )
 })
+
+test_that("null simulation unwraps a single matrix returned in a list", {
+  tmpl <- make_null_template()
+  simulate <- mvMORPH::mvSIM
+  reference <- simulateNullDataset(tmpl, tree_tip_count = 15, seed = 2)
+  local_rebind("mvSIM", function(...) list(simulate(...)), asNamespace("mvMORPH"))
+  wrapped <- simulateNullDataset(tmpl, tree_tip_count = 15, seed = 2)
+  expect_identical(wrapped$simulatedData, reference$simulatedData)
+})

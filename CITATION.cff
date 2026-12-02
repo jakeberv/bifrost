@@ -20,7 +20,8 @@ abstract: Methods for detecting, visualizing, and evaluating cladogenic shifts i
   trait datasets and large trees via searchOptimalConfiguration(). Provides tools
   for inspecting search trajectories, summarizing branch and lineage rates, analyzing
   shift timing and magnitudes, estimating post-hoc regime covariance and integration,
-  and running simulation-based calibration and tuning. The search follows approaches
+  and running simulation-based calibration and tuning. The package is described in
+  Berv et al. (2026) <https://doi.org/10.1111/2041-210x.70442>. The search follows approaches
   developed in Smith et al. (2023) <https://doi.org/10.1111/nph.19099> and Berv et
   al. (2024) <https://doi.org/10.1126/sciadv.adp0114>. Methods build on multivariate
   generalized least squares approaches described in Clavel et al. (2019) <https://doi.org/10.1093/sysbio/syy045>
@@ -60,7 +61,7 @@ authors:
   orcid: https://orcid.org/0000-0003-2967-2970
 preferred-citation:
   type: article
-  title: 'bifrost: an R package for scalable inference of phylogenetic shifts in multivariate
+  title: 'bifrost: An R package for scalable inference of phylogenetic shifts in multivariate
     evolutionary dynamics'
   authors:
   - family-names: Berv
@@ -96,7 +97,8 @@ preferred-citation:
     orcid: https://orcid.org/0000-0003-2967-2970
   year: '2026'
   journal: Methods in Ecology and Evolution
-  notes: 'In press. Preprint: https://doi.org/10.64898/2026.04.12.718036'
+  doi: 10.1111/2041-210x.70442
+  url: https://doi.org/10.1111/2041-210x.70442
 repository-code: https://github.com/jakeberv/bifrost
 url: https://jakeberv.com/bifrost/
 contact:

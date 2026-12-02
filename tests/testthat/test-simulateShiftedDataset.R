@@ -668,3 +668,17 @@ test_that("simulateShiftedDataset evaluates each deterministic derived covarianc
   )
   testthat::expect_identical(transform_count, 100L)
 })
+
+test_that("shifted simulation unwraps a single matrix returned in a list", {
+  tmpl <- make_shift_template()
+  replicate_shift <- function() {
+    simulateShiftedDataset(tmpl, tree_tip_count = 24, num_shifts = 2,
+                           min_shift_tips = 3, max_shift_tips = 8,
+                           scale_mode = "proportional", buffer = 2, seed = 4)
+  }
+  simulate <- mvMORPH::mvSIM
+  reference <- replicate_shift()
+  local_rebind("mvSIM", function(...) list(simulate(...)), asNamespace("mvMORPH"))
+  wrapped <- replicate_shift()
+  expect_identical(wrapped$simulatedData, reference$simulatedData)
+})

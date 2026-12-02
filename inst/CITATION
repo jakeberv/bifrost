@@ -10,7 +10,7 @@ citHeader(
 ## 1. bifrost methods / package paper
 bibentry(
   bibtype = "Article",
-  title   = "bifrost: an R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics",
+  title   = "bifrost: An R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics",
   author  = c(
     person(c("Jacob",  "S."), "Berv"),
     person("Nathan",          "Fox"),
@@ -25,7 +25,8 @@ bibentry(
   ),
   year    = "2026",
   journal = "Methods in Ecology and Evolution",
-  note    = "In press. Preprint: https://doi.org/10.64898/2026.04.12.718036"
+  doi     = "10.1111/2041-210x.70442",
+  url     = "https://doi.org/10.1111/2041-210x.70442"
 )
 
 ## 2. Application paper

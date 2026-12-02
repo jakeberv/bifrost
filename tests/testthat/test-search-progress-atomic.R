@@ -63,3 +63,23 @@ test_that("plain console output keeps verbose text before persistent progress ro
   expect_false(any(grepl("[\033\r]", rendered)))
   session$finalize()
 })
+
+test_that("empty and failed stages render on ASCII and Unicode consoles", {
+  withr::local_options(cli.dynamic = FALSE, cli.num_colors = 1, cli.width = 200)
+  for (unicode in c(FALSE, TRUE)) {
+    withr::local_options(cli.unicode = unicode)
+    renderer <- .bifrost_search_cli_renderer()
+    row <- renderer$create("Candidates", 0L)
+    empty <- utils::capture.output(
+      renderer$update(row, "complete", 0L, 0L, "No candidates"), type = "message"
+    )
+    expect_match(empty, "100% [0/0]", fixed = TRUE)
+    failed <- utils::capture.output(
+      renderer$update(row, "failed", 1L, 2L, "Scoring failed"), type = "message"
+    )
+    bar <- if (unicode) strrep("\u25a0", 15L) else paste0(strrep("=", 15L), strrep("-", 15L))
+    expect_match(failed, cli::symbol$cross, fixed = TRUE)
+    expect_match(failed, bar, fixed = TRUE)
+    expect_match(failed, "50% [1/2]", fixed = TRUE)
+  }
+})
