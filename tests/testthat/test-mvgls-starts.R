@@ -198,3 +198,60 @@ test_that("historical BM bounds receive the single regime and explicit root cont
   fit <- do.call(bifrost:::.bifrost_mvgls, args)
   expect_equal(as.numeric(fit$start_values), case$start, tolerance = 1e-12)
 })
+
+test_that("BMM regime starts index tip labels by child-tip ID across edge orders", {
+  withr::local_seed(123)
+  tree <- ape::reorder.phylo(ape::rtree(6), order = "postorder")
+  terminal <- tree$edge[, 2L] %in% seq_len(ape::Ntip(tree))
+  anchor_id <- tree$edge[terminal, 2L][1L]
+  expect_false(identical(as.integer(tree$edge[terminal, 2L]), seq_len(ape::Ntip(tree))))
+  anchor_tip <- tree$tip.label[anchor_id]
+
+  painted <- phytools::paintSubTree(
+    tree, node = anchor_id, state = "1", anc.state = "0", stem = TRUE
+  )
+  Y <- matrix(rnorm(6L * 2L), ncol = 2L,
+              dimnames = list(painted$tip.label, c("y1", "y2")))
+  X <- matrix(1, nrow = 6L, ncol = 1L,
+              dimnames = list(painted$tip.label, "(Intercept)"))
+
+  rate_fn <- get(".bifrost_mvgls_rate_historical", asNamespace("bifrost"))
+  seen <- list()
+  local_rebind(".bifrost_mvgls_rate_historical", function(subtree, Y, X) {
+    seen[[length(seen) + 1L]] <<- subtree$tip.label
+    rate_fn(subtree, Y, X)
+  }, asNamespace("bifrost"))
+
+  collect_starts <- function(sim, seed) {
+    seen <<- list()
+    withr::with_seed(seed, {
+      starts <- bifrost:::.bifrost_mvgls_regime_starts_historical(sim, Y, X)
+    })
+    names(seen) <- colnames(sim$mapped.edge)
+    list(starts = starts, species = seen)
+  }
+
+  first <- collect_starts(painted, seed = 1L)
+  second <- collect_starts(painted, seed = 2L)
+  expected_background <- setdiff(painted$tip.label, anchor_tip)
+  expect_setequal(first$species[["0"]], expected_background)
+  expect_setequal(second$species[["0"]], expected_background)
+  expect_length(first$species[["1"]], 2L)
+  expect_length(second$species[["1"]], 2L)
+  expect_false(setequal(first$species[["1"]], second$species[["1"]]))
+  expect_identical(intersect(first$species[["1"]], second$species[["1"]]), anchor_tip)
+
+  perm <- rev(seq_len(nrow(painted$edge)))
+  reordered <- painted
+  reordered$edge <- painted$edge[perm, , drop = FALSE]
+  reordered$edge.length <- painted$edge.length[perm]
+  reordered$maps <- painted$maps[perm]
+  reordered$mapped.edge <- painted$mapped.edge[perm, , drop = FALSE]
+  attr(reordered, "order") <- NULL
+
+  reordered_run <- collect_starts(reordered, seed = 1L)
+  for (regime in names(first$species)) {
+    expect_setequal(reordered_run$species[[regime]], first$species[[regime]])
+  }
+  expect_equal(reordered_run$starts, first$starts, tolerance = 1e-12)
+})

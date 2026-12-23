@@ -133,7 +133,7 @@
     return(as.list(rep(sqrt(mean(diag(rate))), k)))
   }
   lapply(colnames(tree$mapped.edge), function(regime) {
-    tips <- which(maps == regime)
+    tips <- tree$edge[terminal, 2L][maps == regime]
     removed <- tree$tip.label[!tree$tip.label %in% tree$tip.label[tips]]
     # Preserve the historical safeguard and its RNG draw: a singleton needs a
     # second species to estimate a rate. Do this before pruning the tree.
